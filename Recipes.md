@@ -110,3 +110,25 @@ registration.addIngredientInfo(Items.STONE,
 ## 每页数量限制与屏幕扩展（尚未发布）
 
 覆写 `getMaxRecipesPerPage()` 限制每页条数，例如三维预览返回 `1`；小于一的值按一处理，默认不限。通过 `createRecipeExtras` 中的 `IRecipeExtrasBuilder.addScreenExtension()` 注册 `IRecipeScreenExtension`，接入配方标题、左右面板及直接鼠标操作。坐标、捕获和原生绘制约定见 [配方窗口扩展 API](Recipe-Screen-Extensions)。分类尺寸变化会在下一次布局更新时使缓存失效。这些新增方法需使用更新后的源码构建，尚不在已发布 alpha-1 中。
+
+## 槽内流体数量文字（源码 API，尚未发布）
+
+`IRecipeSlotBuilder.setShowFluidAmount(boolean)` 开启或关闭槽右下角的流体数量文字，默认关闭。它与 `setFluidRenderer` 的液面配置和 `showCapacity` 的 Tooltip 设置独立，不需要替换 renderer 或使用自己的数量 overlay。
+
+```java
+builder.addInputSlot(20, 40)
+    .add(Fluids.WATER, 10000)
+    .setFluidRenderer(16000, true, 16, 32)
+    .setShowFluidAmount(true);
+```
+
+这里显示 `10K`，液面按 10,000 / 16,000 渲染，Tooltip 可显示数量和容量。也可以仅对默认的 16×16 流体 renderer 调用 `setShowFluidAmount(true)`，或通过 `false` 再次关闭；调用先后不影响结果。
+
+- 文字读取当前显示的流体，跟随候选轮换和 `createDisplayOverrides()`，不是绑定注册时的固定数量。
+- 数量单位为 NeoForge 的 mB，槽内不附加单位：小于 10,000 显示原值；更大值使用截断整数 `K/M/G/T/P/E`，精确值仍可查看 Tooltip。
+- 默认在槽右下角绘制白色阴影文字，按槽宽高缩小以容纳；支持自定义尺寸。
+- 空槽、非流体及非正数量不绘制；物品堆叠数量保持原有行为。
+- 自定义 `setOverlay(...)` 不会被覆盖；绘制顺序为原料、自定义 overlay、流体数量文字、候选徽标与悬停前景。
+- 此显示选项不影响查询索引、原料消耗或服务端数量。
+
+该方法尚不在 Maven Central 的 `0.0.1-alpha-1` 中，编译与运行需使用包含此 API 的 JIV 源码构建。

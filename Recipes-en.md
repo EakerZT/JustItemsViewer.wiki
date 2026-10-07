@@ -106,3 +106,25 @@ Source: [IRecipeCategory](https://github.com/EakerZT/JustItemsViewer/blob/main/s
 ## Per-page limits and screen extensions (unreleased)
 
 Override `getMaxRecipesPerPage()` to cap visible recipes, for example `return 1` for a 3D preview. Values below one become one; the default is unlimited. Register `IRecipeScreenExtension` with `IRecipeExtrasBuilder.addScreenExtension()` inside `createRecipeExtras`. See [Recipe-screen extensions](Recipe-Screen-Extensions-en) for title, coordinate, input capture and native panel contracts. Changing category dimensions invalidates cached layouts at the next layout update. These additions require the updated source build, not the published alpha-1 artifact.
+
+## In-slot fluid amount labels (source API, unreleased)
+
+`IRecipeSlotBuilder.setShowFluidAmount(boolean)` enables or disables a fluid amount label at the slot's bottom-right. It is off by default, independent of fluid fill settings and tooltip capacity. No custom renderer or amount overlay is required.
+
+```java
+builder.addInputSlot(20, 40)
+    .add(Fluids.WATER, 10000)
+    .setFluidRenderer(16000, true, 16, 32)
+    .setShowFluidAmount(true);
+```
+
+This displays `10K`, fills the tank at 10,000 / 16,000, and retains amount/capacity tooltips. The option also works with the default 16-by-16 fluid renderer. Pass `false` to disable it again; configuration order does not matter.
+
+- Reads the currently displayed fluid, following candidate cycling and display overrides.
+- Uses NeoForge mB without a unit suffix. Values below 10,000 remain exact; larger values use truncated integer `K/M/G/T/P/E` abbreviations. Tooltips retain precise amounts.
+- White shadowed text aligns bottom-right and scales down to fit the slot dimensions.
+- Empty slots, non-fluids and non-positive amounts draw no label. Item stack counts are unchanged.
+- Does not replace a custom overlay. Draw order: ingredient, custom overlay, fluid amount, candidate badge, hover foreground.
+- This is a presentation option; ingredient indexing, consumption and server quantities are unchanged.
+
+The published Maven Central `0.0.1-alpha-1` artifact does not include this method. Compile and run with a source build containing it.
