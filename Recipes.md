@@ -128,7 +128,42 @@ builder.addInputSlot(20, 40)
 - 数量单位为 NeoForge 的 mB，槽内不附加单位：小于 10,000 显示原值；更大值使用截断整数 `K/M/G/T/P/E`，精确值仍可查看 Tooltip。
 - 默认在槽右下角绘制白色阴影文字，按槽宽高缩小以容纳；支持自定义尺寸。
 - 空槽、非流体及非正数量不绘制；物品堆叠数量保持原有行为。
-- 自定义 `setOverlay(...)` 不会被覆盖；绘制顺序为原料、自定义 overlay、流体数量文字、候选徽标与悬停前景。
+- 自定义 `setOverlay(...)` 不会被覆盖；绘制顺序为原料、自定义 overlay、流体数量文字、无消耗/概率标记、候选徽标与悬停前景。
 - 此显示选项不影响查询索引、原料消耗或服务端数量。
 
 该方法尚不在 Maven Central 的 `0.0.1-alpha-1` 中，编译与运行需使用包含此 API 的 JIV 源码构建。
+
+## 无消耗与概率标记（源码 API，尚未发布）
+
+JIV 内置槽位标记，物品与流体的输入、输出均可使用；也适用于其他原料类型。标记默认关闭，通过 `IRecipeSlotBuilder` 开启，无需模组提供贴图、overlay 或 Tooltip 回调。
+
+| 方法 | 行为 |
+| --- | --- |
+| `setNonConsumed(true)` | 槽内左上角绘制绿色 `∞`，Tooltip 添加“不消耗”；`false` 关闭 |
+| `setChance(0.25)` | 保存 0–1 范围的概率并开启显示，示例为 25% |
+| `setShowChance(false)` | 隐藏概率文字与 Tooltip，保留已设置的值；`true` 重新显示 |
+
+```java
+// 物品输入：无消耗。
+builder.addInputSlot(20, 20).add(new ItemStack(Items.STONE))
+    .setStandardSlotBackground().setNonConsumed(true);
+// 物品输出：25% 概率。
+builder.addOutputSlot(60, 20).add(new ItemStack(Items.COBBLESTONE))
+    .setStandardSlotBackground().setChance(0.25);
+// 流体输入：同样支持无消耗/概率/数量组合。
+builder.addInputSlot(20, 50).add(Fluids.WATER, 1000)
+    .setStandardSlotBackground().setNonConsumed(true)
+    .setChance(0.5).setShowFluidAmount(true);
+// 流体输出：概率与默认流体 renderer 一起使用。
+builder.addOutputSlot(60, 50).add(Fluids.LAVA, 1000)
+    .setStandardSlotBackground().setChance(0.1).setShowFluidAmount(true);
+```
+
+- `setChance` 参数是概率小数：`0.25` 表示 25%，不是 `25`；`0` 与 `1` 合法，负数、超过 1、NaN 和 Infinity 抛出 `IllegalArgumentException`。EndlessTech 的万分制数值需除以 `10000.0`。
+- 概率文字绘制在槽位上方，分类布局需预留 6 像素高度。文字按宽度缩小，最多显示两位小数；极小概率显示 `<0.01%`，接近 100% 但不等于 100% 显示 `>99.99%`，避免误报为 0% 或 100%。Tooltip 保留传入值对应的精确十进制百分比。
+- `0` 显示 `0%`；`1` 不绘制概率文字，但仍显示 100% Tooltip。再次调用 `setChance` 会重新开启显示，即使之前调用过 `setShowChance(false)`。
+- 无消耗与概率可同时开启，独立于 renderer、背景、数量文字及自定义 overlay；不覆盖 `setOverlay` 或 `addRichTooltipCallback`。空槽不显示标记及其 Tooltip。
+- 标记属于槽位，跟随当前候选原料和显示覆盖；概率不随候选分别变化，需要分类在创建布局时提供槽位对应值。
+- 这些 API 只提供展示，不决定物品/流体是否真正消耗、是否随机产出，不修改服务端处理或查询索引。输入槽的概率也使用通用“概率”说明，具体含义由配方定义。
+
+这些方法尚不在已发布的 `0.0.1-alpha-1` 中。EndlessTech 使用 `-PjivDev` 联调新版源码；默认 Mixin 模式仍兼容旧版本。

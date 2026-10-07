@@ -124,7 +124,38 @@ This displays `10K`, fills the tank at 10,000 / 16,000, and retains amount/capac
 - Uses NeoForge mB without a unit suffix. Values below 10,000 remain exact; larger values use truncated integer `K/M/G/T/P/E` abbreviations. Tooltips retain precise amounts.
 - White shadowed text aligns bottom-right and scales down to fit the slot dimensions.
 - Empty slots, non-fluids and non-positive amounts draw no label. Item stack counts are unchanged.
-- Does not replace a custom overlay. Draw order: ingredient, custom overlay, fluid amount, candidate badge, hover foreground.
+- Does not replace a custom overlay. Draw order: ingredient, custom overlay, fluid amount, non-consumed/chance decorations, candidate badge, hover foreground.
 - This is a presentation option; ingredient indexing, consumption and server quantities are unchanged.
 
 The published Maven Central `0.0.1-alpha-1` artifact does not include this method. Compile and run with a source build containing it.
+
+## Non-consumed and chance markers (source API, unreleased)
+
+JIV provides native slot decorations for item/fluid inputs and outputs, as well as other ingredient types. Both are off by default and enabled through `IRecipeSlotBuilder`. No mod-specific texture, overlay or tooltip callback is needed.
+
+| Method | Behavior |
+| --- | --- |
+| `setNonConsumed(true)` | Green infinity marker inside the top-left and a “Not consumed” tooltip; `false` disables it |
+| `setChance(0.25)` | Stores a probability in [0,1] and enables its label and tooltip; here, 25% |
+| `setShowChance(false)` | Hides the chance label and tooltip, retaining the value; `true` shows it again |
+
+```java
+builder.addInputSlot(20, 20).add(new ItemStack(Items.STONE))
+    .setStandardSlotBackground().setNonConsumed(true);
+builder.addOutputSlot(60, 20).add(new ItemStack(Items.COBBLESTONE))
+    .setStandardSlotBackground().setChance(0.25);
+builder.addInputSlot(20, 50).add(Fluids.WATER, 1000)
+    .setStandardSlotBackground().setNonConsumed(true)
+    .setChance(0.5).setShowFluidAmount(true);
+builder.addOutputSlot(60, 50).add(Fluids.LAVA, 1000)
+    .setStandardSlotBackground().setChance(0.1).setShowFluidAmount(true);
+```
+
+- Supply a fraction, not a percentage: `0.25` means 25%. Zero and one are valid; out-of-range values, NaN and infinity throw `IllegalArgumentException`. Convert EndlessTech's basis points by dividing by `10000.0`.
+- Reserve six pixels above the slot for the chance label. Text scales to fit and shows at most two decimals. Tiny probabilities show `<0.01%`; probabilities very close to but below one show `>99.99%`. The tooltip retains the full decimal percentage of the supplied value.
+- Zero displays `0%`. One omits the compact label but retains a 100% tooltip. Calling `setChance` again always enables display, including after `setShowChance(false)`.
+- Both decorations can coexist with each other, item/fluid counts, renderers and custom overlays. Existing overlays and rich tooltip callbacks are retained. Empty slots have no marker or metadata tooltip.
+- Metadata belongs to the slot and follows its displayed ingredient, including cycling and overrides. It is not configured separately per candidate.
+- These are presentation APIs. They do not implement consumption, production, random rolls, server execution or ingredient indexing. Input slots use the generic “Chance” tooltip; the recipe defines its meaning.
+
+These methods are absent from the published `0.0.1-alpha-1` artifact. EndlessTech uses the updated source through `-PjivDev`; its default Mixin mode remains compatible with the older version.
