@@ -52,3 +52,7 @@ Filters and recipe templates can register `IGhostIngredientHandler<T>` using `ad
 Targets use absolute screen coordinates. `doStart=false` is a preview and must not change the filter. Save the setting only when an ingredient is accepted. Ghost ingredients are template data; no real item is removed from the inventory. Send and validate your own setting request when the filter belongs to the server.
 
 Source: [IGuiHandlerRegistration](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/registration/IGuiHandlerRegistration.java), [IGuiContainerHandler](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/handlers/IGuiContainerHandler.java), [IGhostIngredientHandler](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/handlers/IGhostIngredientHandler.java).
+
+## Recipe-screen extensions (unreleased)
+
+Recipe-specific titles, native side panels, ingredient queries, pagination limits and direct mouse capture are documented in [Recipe-screen extension API](Recipe-Screen-Extensions-en), with a complete Java example. These APIs require the updated source build and are not present in the published `0.0.1-alpha-1` artifact.

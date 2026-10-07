@@ -39,6 +39,7 @@ The mod JAR contains the API and implementation. `compileOnly` supports compilat
 | Recipe display / 配方显示 | [Recipes](Recipes-en) | [配方 API](Recipes) |
 | Ingredient types / 原料类型 | [Ingredients](Ingredients-en) | [原料 API](Ingredients) |
 | Screens / 界面 | [GUI integration](GUI-Integration-en) | [界面集成](GUI-Integration) |
+| Recipe-screen extensions / 配方窗口扩展（尚未发布） | [Screen extensions](Recipe-Screen-Extensions-en) | [配方窗口扩展](Recipe-Screen-Extensions) |
 | Inventory filling / 背包填充 | [Recipe transfer](Recipe-Transfer-en) | [配方转移](Recipe-Transfer) |
 | Runtime operations / 运行时操作 | [Runtime API](Runtime-en) | [运行时 API](Runtime) |
 | Extension hooks / 扩展入口 | [Advanced extensions](Advanced-en) | [高级扩展](Advanced) |

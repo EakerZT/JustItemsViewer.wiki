@@ -102,3 +102,7 @@ registration.addIngredientInfo(Items.STONE,
 ```
 
 Source: [IRecipeCategory](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/recipe/category/IRecipeCategory.java), [IRecipeLayoutBuilder](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeLayoutBuilder.java), [IRecipeRegistration](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/registration/IRecipeRegistration.java).
+
+## Per-page limits and screen extensions (unreleased)
+
+Override `getMaxRecipesPerPage()` to cap visible recipes, for example `return 1` for a 3D preview. Values below one become one; the default is unlimited. Register `IRecipeScreenExtension` with `IRecipeExtrasBuilder.addScreenExtension()` inside `createRecipeExtras`. See [Recipe-screen extensions](Recipe-Screen-Extensions-en) for title, coordinate, input capture and native panel contracts. Changing category dimensions invalidates cached layouts at the next layout update. These additions require the updated source build, not the published alpha-1 artifact.

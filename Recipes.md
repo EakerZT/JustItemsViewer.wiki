@@ -106,3 +106,7 @@ registration.addIngredientInfo(Items.STONE,
 ```
 
 源码：[IRecipeCategory](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/recipe/category/IRecipeCategory.java)、[IRecipeLayoutBuilder](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeLayoutBuilder.java)、[IRecipeRegistration](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/registration/IRecipeRegistration.java)。
+
+## 每页数量限制与屏幕扩展（尚未发布）
+
+覆写 `getMaxRecipesPerPage()` 限制每页条数，例如三维预览返回 `1`；小于一的值按一处理，默认不限。通过 `createRecipeExtras` 中的 `IRecipeExtrasBuilder.addScreenExtension()` 注册 `IRecipeScreenExtension`，接入配方标题、左右面板及直接鼠标操作。坐标、捕获和原生绘制约定见 [配方窗口扩展 API](Recipe-Screen-Extensions)。分类尺寸变化会在下一次布局更新时使缓存失效。这些新增方法需使用更新后的源码构建，尚不在已发布 alpha-1 中。

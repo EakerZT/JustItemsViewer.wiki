@@ -54,3 +54,7 @@ registration.addGuiContainerHandler(MachineScreen.class,
 目标区域使用屏幕坐标。`doStart=false` 是预览查询，不应更改筛选器；真正成功接收时再保存筛选条件。原料是模板数据，不会从玩家背包扣除真实物品；需要服务端保存的筛选器，应发送自己的设置请求并由服务端验证。
 
 源码：[IGuiHandlerRegistration](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/registration/IGuiHandlerRegistration.java)、[IGuiContainerHandler](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/handlers/IGuiContainerHandler.java)、[IGhostIngredientHandler](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/handlers/IGhostIngredientHandler.java)。
+
+## 配方窗口扩展（尚未发布）
+
+配方专属标题、原生左右面板、原料查询、每页数量限制及直接鼠标捕获见 [配方窗口扩展 API](Recipe-Screen-Extensions)，包含完整 Java 示例。这些 API 需要包含本轮改动的源码构建，已发布的 `0.0.1-alpha-1` 不包含它们。
