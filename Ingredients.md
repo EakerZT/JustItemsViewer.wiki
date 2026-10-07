@@ -1,3 +1,5 @@
+[English](Ingredients-en) | [简体中文](Ingredients)
+
 # 原料 API
 
 JIV 的原料（ingredient）不仅指合成输入，也包括侧栏、书签、搜索和配方槽位中的对象。普通物品使用 `VanillaTypes.ITEM_STACK`；NeoForge 流体使用 `NeoForgeTypes.FLUID_STACK`。

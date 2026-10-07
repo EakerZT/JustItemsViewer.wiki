@@ -1,3 +1,5 @@
+[English](Configuration-en) | [简体中文](Configuration)
+
 # 配置 API
 
 JIV 内置配置系统提供 `eakerzt.jiv.config.api.Configs` 入口。使用本项目 JAR 时，无需另外安装 MezzConfig 或 MezzConfigGUI；部分源码注释中的这些名称来自内置组件的上游。

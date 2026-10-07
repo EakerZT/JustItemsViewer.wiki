@@ -1,6 +1,23 @@
-**JIV 开发者 Wiki**
+**[JIV Wiki / 首页](Home)**
 
-- [首页](Home)
+**English**
+
+- [Overview](Home-en)
+- [Getting started](Getting-Started-en)
+- [Plugin lifecycle](Plugin-Lifecycle-en)
+- [Recipes](Recipes-en)
+- [Ingredients](Ingredients-en)
+- [GUI integration](GUI-Integration-en)
+- [Recipe transfer](Recipe-Transfer-en)
+- [Runtime API](Runtime-en)
+- [Advanced extensions](Advanced-en)
+- [Configuration](Configuration-en)
+- [FAQ](FAQ-en)
+- [Complete examples](Examples-en)
+
+**简体中文**
+
+- [总览](Home-zh-CN)
 - [快速开始](Getting-Started)
 - [插件与生命周期](Plugin-Lifecycle)
 - [配方 API](Recipes)

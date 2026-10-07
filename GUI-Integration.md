@@ -1,3 +1,5 @@
+[English](GUI-Integration-en) | [简体中文](GUI-Integration)
+
 # 界面集成
 
 所有 GUI 注册都放在插件的 `registerGuiHandlers(IGuiHandlerRegistration registration)` 中。这里的 `MachineScreen` 表示自己模组的界面类，示例片段需要按自己的字段和坐标调整。

@@ -1,37 +1,47 @@
-# Just Items Viewer 开发者 Wiki
+# Just Items Viewer Wiki / 开发者文档
 
-这份 Wiki 面向希望为模组接入 **Just Items Viewer（JIV）** 的开发者，介绍如何显示自定义配方、扩展原料搜索、接入容器界面，以及调用运行时 API。
+**[English documentation](Home-en) | [简体中文文档](Home-zh-CN)**
 
-文档基于当前仓库：**JIV 0.0.1-alpha-1 / Minecraft 26.1.2 / NeoForge 26.1.2.99 / Java 25**。API 包名为 `eakerzt.jiv.api`，内置配置 API 位于 `eakerzt.jiv.config.api`。源码中的部分 `@since` 标记继承自上游，不能当作 JIV 的发行版本号。
+Integrate JIV with your NeoForge mod: recipes, ingredients, GUIs, transfer, search, runtime access, and configuration.
 
-## 从哪里开始
+为 NeoForge 模组接入 JIV：配方、原料、界面、配方转移、搜索、运行时操作与配置。
 
-| 目标 | 阅读页面 |
-| --- | --- |
-| 添加依赖、创建插件并跑通一个配方显示 | [快速开始](Getting-Started) |
-| 理解插件发现、注册回调与生命周期 | [插件与生命周期](Plugin-Lifecycle) |
-| 创建配方类型、分类、槽位和工作站入口 | [配方 API](Recipes) |
-| 添加物品变体、子类型、流体、自定义原料和别名 | [原料 API](Ingredients) |
-| 添加配方点击区、避让侧栏、接受幽灵原料拖拽 | [界面集成](GUI-Integration) |
-| 把背包原料放入机器输入槽，监听转移结果 | [配方转移](Recipe-Transfer) |
-| 打开配方、设置搜索、管理书签和动态内容 | [运行时 API](Runtime) |
-| 替换搜索索引、扩展原版分类和高级行为 | [高级扩展](Advanced) |
-| 使用 JIV 内置配置系统 | [配置 API](Configuration) |
-| 排查插件不加载、配方不显示、版本迁移问题 | [常见问题](FAQ) |
+**JIV 0.0.1-alpha-1 · Minecraft 26.1.2 · NeoForge 26.1.2.99 · Java 25**
 
-## API 的基本模型
+## Maven Central / 获取依赖
 
-一个集成插件实现 `IModPlugin` 并标注 `@JivPlugin`。JIV 发现插件后，将注册对象传入对应的回调方法。注册完成后，通过 `onRuntimeAvailable` 提供 `IJivRuntime`；离开世界时通过 `onRuntimeUnavailable` 通知插件清理引用。
+JIV is published to [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-1). Add the following dependencies to your NeoForge ModDevGradle project.
 
-**分类**负责配方布局，**配方数据**描述输入和输出，**原料类型**负责识别、搜索和渲染物品或其他对象。配方转移是额外的容器集成：显示配方本身不会让机器自动获得填充按钮。
+JIV 已发布到 Maven Central。在 NeoForge ModDevGradle 工程中添加以下依赖即可获取：
 
-优先使用公共 API。`common`、`library`、`gui` 中的实现类及 `@ApiStatus.Internal` 类型不作为这份教程的集成入口；`@ApiStatus.NonExtendable` 接口由 JIV 提供，插件应调用它们，而不是自行实现。
+```kotlin
+repositories {
+    mavenCentral()
+}
 
-## 文档与源码
+dependencies {
+    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-1")
+    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-1")
+}
+```
 
-- [完整入门示例源码](Examples)
-- [JIV 公共 API 源码](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/api)
-- [内置插件示例](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/library/plugins)
-- [配置 API 源码](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/config/api)
+The mod JAR contains the API and implementation. `compileOnly` supports compilation; `runtimeOnly` loads JIV for development. Do not embed JIV in your mod JAR.
 
-这些 Markdown 页面同时可在仓库中阅读和维护。发布到 GitHub Wiki 时，将页面文件复制到独立的 Wiki 仓库，并把页面间链接的 `.md` 后缀移除；`_Sidebar.md` 是 Wiki 侧栏文件。完整代码同时收录于[完整示例](Examples)页面，便于直接复制使用。
+模组 JAR 包含 API 和实现。`compileOnly` 提供编译依赖，`runtimeOnly` 在开发环境加载 JIV；不要将 JIV 打包进自己的模组 JAR。
+
+## Documentation / 文档导航
+
+| Topic / 主题 | English | 简体中文 |
+| --- | --- | --- |
+| Overview / 总览 | [Overview](Home-en) | [总览](Home-zh-CN) |
+| Setup / 接入 | [Getting started](Getting-Started-en) | [快速开始](Getting-Started) |
+| Plugin callbacks / 插件回调 | [Plugin lifecycle](Plugin-Lifecycle-en) | [插件与生命周期](Plugin-Lifecycle) |
+| Recipe display / 配方显示 | [Recipes](Recipes-en) | [配方 API](Recipes) |
+| Ingredient types / 原料类型 | [Ingredients](Ingredients-en) | [原料 API](Ingredients) |
+| Screens / 界面 | [GUI integration](GUI-Integration-en) | [界面集成](GUI-Integration) |
+| Inventory filling / 背包填充 | [Recipe transfer](Recipe-Transfer-en) | [配方转移](Recipe-Transfer) |
+| Runtime operations / 运行时操作 | [Runtime API](Runtime-en) | [运行时 API](Runtime) |
+| Extension hooks / 扩展入口 | [Advanced extensions](Advanced-en) | [高级扩展](Advanced) |
+| Settings / 设置 | [Configuration](Configuration-en) | [配置 API](Configuration) |
+| Troubleshooting / 排错 | [FAQ](FAQ-en) | [常见问题](FAQ) |
+| Complete Java source / 完整源码 | [Complete examples](Examples-en) | [完整示例](Examples) |

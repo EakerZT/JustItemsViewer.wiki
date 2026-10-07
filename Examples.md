@@ -1,3 +1,5 @@
+[English](Examples-en) | [简体中文](Examples)
+
 # 完整示例
 
 以下文件可复制到自己模组的 `src/main/java/example/jiv/` 中。使用方法见[快速开始](Getting-Started)，配置初始化见[配置 API](Configuration)。前三个文件组成 JIV 配方显示插件；`DemoConfig` 独立于插件，在模组初始化时创建一次。

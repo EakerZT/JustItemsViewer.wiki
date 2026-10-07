@@ -1,3 +1,5 @@
+[English](Getting-Started-en) | [简体中文](Getting-Started)
+
 # 快速开始
 
 目标：在自己的 NeoForge 模组中注册一个 JIV 插件，显示一条“圆石 → 石头”的演示配方，并添加工作站入口和物品说明。
@@ -6,13 +8,13 @@
 
 ## 1. 添加开发依赖
 
-当前 `build.gradle.kts` 配置的 Maven 坐标为：
+JIV **0.0.1-alpha-1** 已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-1)。正式 Maven 坐标为：
 
 ```text
 io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-1
 ```
 
-项目发布配置面向 Maven Central，但仅有发布配置不能证明该版本已经可下载。先确认所需版本已经发布；已发布时，在使用 NeoForge ModDevGradle 的模组工程中添加：
+在使用 NeoForge ModDevGradle 的模组工程中添加以下依赖，即可从 Maven Central 获取：
 
 ```kotlin
 repositories {
@@ -27,7 +29,9 @@ dependencies {
 
 当前发布的是包含 API 与实现的模组 JAR，没有单独的 `api` classifier。`compileOnly` 让集成代码能够编译，`runtimeOnly` 让开发运行环境加载 JIV；不要把 JIV 的类打包或重定位进自己的模组 JAR。
 
-如果版本尚未发布，可以在 JIV 仓库中构建：
+### 可选：使用本地源码构建
+
+需要调试未发布的修改时，可以在 JIV 仓库中构建：
 
 ```powershell
 .\gradlew.bat build

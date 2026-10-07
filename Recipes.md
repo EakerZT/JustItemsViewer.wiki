@@ -1,3 +1,5 @@
+[English](Recipes-en) | [简体中文](Recipes)
+
 # 配方 API
 
 ## 选择接入方式

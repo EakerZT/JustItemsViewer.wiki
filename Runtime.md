@@ -1,3 +1,5 @@
+[English](Runtime-en) | [简体中文](Runtime)
+
 # 运行时 API
 
 `IJivRuntime` 由插件的 `onRuntimeAvailable` 提供。以下片段中的 `runtime` 表示当前可用实例；调用前先检查是否为空，在 `onRuntimeUnavailable` 清空引用。完整生命周期写法见[示例插件](Examples#demojivpluginjava)。
