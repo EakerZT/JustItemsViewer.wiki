@@ -1,0 +1,106 @@
+# 配方 API
+
+## 选择接入方式
+
+普通原版合成、熔炼、烟熏、切石等配方优先使用 Minecraft 自身的配方系统及客户端显示数据。JIV 已有相应分类，不需要为每条标准配方重新创建分类或重复注册。
+
+自定义机器、特殊加工或独立的显示数据适合创建自己的 `IRecipeType<T>` 和 `IRecipeCategory<T>`。如果仍属于原版合成、锻造或酿造，但显示规则特殊，可使用[原版分类扩展](Advanced)。
+
+## 定义配方类型和数据
+
+```java
+public record DemoRecipe(Identifier id, ItemStack input, ItemStack output) {
+    public static final IRecipeType<DemoRecipe> TYPE =
+        IRecipeType.create("examplemod", "demo_processing", DemoRecipe.class);
+}
+```
+
+`IRecipeType<T>` 标识 JIV 分类，不是 `net.minecraft.world.item.crafting.RecipeType<T>`。其中的 UID 必须唯一，`T` 必须与分类和注册的数据一致。统一保存一个类型常量，供分类、注册、工作站和转移使用。
+
+如果已经有 Minecraft `RecipeType<R>`，`IRecipeType.create(vanillaRecipeType)` 会创建 `IRecipeHolderType<R>`，此时分类和注册处理的是 `RecipeHolder<R>`。创建这个类型本身不会自动注册分类或收集配方。
+
+当前 Minecraft 的客户端配方显示通过 `SlotDisplay` 和上下文解析。接入真实数据时，明确数据来自客户端配方显示还是自己的服务端同步；不要假定客户端一定能读取所有服务端配方对象。快速开始中的固定数据仅用于展示 API 的连接方式。
+
+## 分类与槽位
+
+继承 `AbstractRecipeCategory<T>` 可以一次设置配方类型、标题、图标、宽度和高度，然后实现 `setRecipe`：
+
+```java
+@Override
+public void setRecipe(IRecipeLayoutBuilder builder, DemoRecipe recipe,
+                      IFocusGroup focuses) {
+    builder.addInputSlot(8, 10)
+        .setStandardSlotBackground()
+        .add(recipe.input());
+    builder.addOutputSlot(76, 10)
+        .setStandardSlotBackground()
+        .add(recipe.output());
+}
+```
+
+坐标相对于当前配方布局左上角。布局宽高应容纳原料、槽位背景以及额外控件。`setRecipe` 同时用于建立查询索引，所以不要只在 `draw` 中绘制输入和输出。
+
+| `RecipeIngredientRole` | 含义 |
+| --- | --- |
+| `INPUT` | 消耗的输入，参与用途查询 |
+| `OUTPUT` | 产物，参与配方查询 |
+| `CRAFTING_STATION` | 必要但不消耗的物品或工作站 |
+| `RENDER_ONLY` | 仅显示，不加入该配方的查询索引 |
+
+槽位支持 `.add(ItemStack)`、`.add(ItemLike)`、`.add(Ingredient)`、`.add(SlotDisplay)`、`.add(ingredientType, ingredient)` 和 `.addItemStacks(list)`。同一个槽位中的多个原料是轮换显示的候选项；需要同时消耗两个物品时，应创建两个输入槽。
+
+如果用原始 `SlotDisplay` 表达输入，直接 `.add(display)` 能让 JIV 使用槽位上下文并保留解释器语义。自行解析时使用 `builder.getContextMap()`，避免用不完整上下文解析。
+
+## 注册分类、配方与工作站
+
+在插件的三个回调中分别调用：
+
+```java
+// registerCategories
+registration.addRecipeCategories(
+    new DemoCategory(registration.getJivHelpers().getGuiHelper()));
+
+// registerRecipes：recipes 是 List<DemoRecipe>
+registration.addRecipes(DemoRecipe.TYPE, recipes);
+
+// registerRecipeCatalysts
+registration.addCraftingStation(DemoRecipe.TYPE, Items.FURNACE);
+```
+
+这里三行 `registration` 的类型不同，必须分别放入对应回调。工作站注册方法的第一个参数是 **配方类型**。演示中的熔炉只是入口；实际机器应替换为自己的方块物品。注册工作站不修改机器逻辑，也不注册配方转移。
+
+## 配方标识和书签
+
+自定义数据分类应返回稳定唯一的配方 ID：
+
+```java
+@Override
+public Identifier getIdentifier(DemoRecipe recipe) {
+    return recipe.id();
+}
+```
+
+ID 用于配方信息与书签恢复，不应每次加载都随机生成。`RecipeHolder` 默认使用自身 ID；其他数据类型默认返回 `null`。默认 `getCodec` 可按 ID 查找配方，但大型或复杂分类可提供专用 codec，避免低效查找。
+
+## 多候选项的关联
+
+输入候选 `[橡木木板, 云杉木板]` 对应输出 `[橡木楼梯, 云杉楼梯]` 时，对两个槽位调用：
+
+```java
+builder.createFocusLink(inputSlot, outputSlot);
+```
+
+关联槽位必须有相同数量的候选项，且顺序一一对应。`onDisplayedIngredientsUpdate` 可以计算复杂的显示覆盖，但覆盖原料不会自动进入查询索引；需要查询的真实输入输出仍应在 `setRecipe` 中声明。需要索引但不显示的原料可放入 `addInvisibleIngredients(role)`。
+
+## 文本、动画和工具提示
+
+`createRecipeExtras` 用于创建每个配方布局自己的文本、滚动区域或控件；`draw` 用于附加绘制，当前参数类型是 `GuiGraphicsExtractor`。分类通常由多条配方共享，不要把某一条配方的可变 UI 状态直接存入分类字段。
+
+为槽位补充说明使用 `addRichTooltipCallback`；分类的 `getTooltip` 用于槽位之外的区域。仅需给一个物品添加介绍时，在 `registerRecipes` 中使用：
+
+```java
+registration.addIngredientInfo(Items.STONE,
+    Component.translatable("examplemod.jiv.info.stone"));
+```
+
+源码：[IRecipeCategory](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/recipe/category/IRecipeCategory.java)、[IRecipeLayoutBuilder](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeLayoutBuilder.java)、[IRecipeRegistration](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/registration/IRecipeRegistration.java)。
