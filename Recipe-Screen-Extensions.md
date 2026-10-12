@@ -1,4 +1,4 @@
-[English](Recipe-Screen-Extensions-en) | [简体中文](Recipe-Screen-Extensions.md)
+[English](Recipe-Screen-Extensions-en) | [简体中文](Recipe-Screen-Extensions)
 
 # 配方窗口扩展 API
 

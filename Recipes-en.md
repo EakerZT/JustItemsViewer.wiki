@@ -1,4 +1,4 @@
-[English](Recipes-en) | [简体中文](Recipes.md)
+[English](Recipes-en) | [简体中文](Recipes)
 
 # Recipes
 

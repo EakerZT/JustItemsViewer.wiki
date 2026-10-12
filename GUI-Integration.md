@@ -1,4 +1,4 @@
-[English](GUI-Integration-en) | [简体中文](GUI-Integration.md)
+[English](GUI-Integration-en) | [简体中文](GUI-Integration)
 
 # 界面集成
 

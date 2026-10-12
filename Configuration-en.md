@@ -1,4 +1,4 @@
-[English](Configuration-en) | [简体中文](Configuration.md)
+[English](Configuration-en) | [简体中文](Configuration)
 
 # Configuration API
 

@@ -1,4 +1,4 @@
-[English](Home-en) | [简体中文](Home-zh-CN.md)
+[English](Home-en) | [简体中文](Home-zh-CN)
 
 # Just Items Viewer Developer Wiki
 
@@ -11,15 +11,15 @@ The documentation targets **JIV 0.0.1-alpha-4 / Minecraft 26.1.2 / NeoForge 26.1
 | Goal | Page |
 | --- | --- |
 | Add the Maven Central dependency and display your first recipe | [Getting started](Getting-Started-en) |
-| Understand discovery, registration, and runtime availability | [Plugin lifecycle](Plugin-Lifecycle-en.md) |
+| Understand discovery, registration, and runtime availability | [Plugin lifecycle](Plugin-Lifecycle-en) |
 | Define recipe types, categories, slots, and crafting stations | [Recipes](Recipes-en) |
-| Register variants, fluids, custom ingredients, and aliases | [Ingredients](Ingredients-en.md) |
+| Register variants, fluids, custom ingredients, and aliases | [Ingredients](Ingredients-en) |
 | Add recipe click areas, exclusion areas, and ghost dragging | [GUI integration](GUI-Integration-en) |
-| Fill container input slots and observe transfer results | [Recipe transfer](Recipe-Transfer-en.md) |
+| Fill container input slots and observe transfer results | [Recipe transfer](Recipe-Transfer-en) |
 | Open recipes, set search text, manage bookmarks, and add dynamic content | [Runtime API](Runtime-en) |
-| Extend vanilla categories and replace search storage | [Advanced extensions](Advanced-en.md) |
+| Extend vanilla categories and replace search storage | [Advanced extensions](Advanced-en) |
 | Use the bundled configuration system | [Configuration](Configuration-en) |
-| Troubleshoot integration and migrate older examples | [FAQ](FAQ-en.md) |
+| Troubleshoot integration and migrate older examples | [FAQ](FAQ-en) |
 | Copy the complete Java source files | [Complete examples](Examples-en) |
 
 ## API model

@@ -1,6 +1,6 @@
 # Just Items Viewer Wiki / 开发者文档
 
-**[English documentation](Home-en) | [简体中文文档](Home-zh-CN.md)**
+**[English documentation](Home-en) | [简体中文文档](Home-zh-CN)**
 
 Integrate JIV with your NeoForge mod: recipes, ingredients, GUIs, transfer, search, runtime access, and configuration.
 
@@ -33,16 +33,16 @@ The mod JAR contains the API and implementation. `compileOnly` supports compilat
 
 | Topic / 主题 | English | 简体中文 |
 | --- | --- | --- |
-| Overview / 总览 | [Overview](Home-en) | [总览](Home-zh-CN.md) |
-| Setup / 接入 | [Getting started](Getting-Started-en) | [快速开始](Getting-Started.md) |
-| Plugin callbacks / 插件回调 | [Plugin lifecycle](Plugin-Lifecycle-en) | [插件与生命周期](Plugin-Lifecycle.md) |
-| Recipe display / 配方显示 | [Recipes](Recipes-en) | [配方 API](Recipes.md) |
-| Ingredient types / 原料类型 | [Ingredients](Ingredients-en) | [原料 API](Ingredients.md) |
-| Screens / 界面 | [GUI integration](GUI-Integration-en) | [界面集成](GUI-Integration.md) |
-| Recipe-screen extensions / 配方窗口扩展 | [Screen extensions](Recipe-Screen-Extensions-en) | [配方窗口扩展](Recipe-Screen-Extensions.md) |
-| Inventory filling / 背包填充 | [Recipe transfer](Recipe-Transfer-en) | [配方转移](Recipe-Transfer.md) |
-| Runtime operations / 运行时操作 | [Runtime API](Runtime-en) | [运行时 API](Runtime.md) |
-| Extension hooks / 扩展入口 | [Advanced extensions](Advanced-en) | [高级扩展](Advanced.md) |
-| Settings / 设置 | [Configuration](Configuration-en) | [配置 API](Configuration.md) |
-| Troubleshooting / 排错 | [FAQ](FAQ-en) | [常见问题](FAQ.md) |
-| Complete Java source / 完整源码 | [Complete examples](Examples-en) | [完整示例](Examples.md) |
+| Overview / 总览 | [Overview](Home-en) | [总览](Home-zh-CN) |
+| Setup / 接入 | [Getting started](Getting-Started-en) | [快速开始](Getting-Started) |
+| Plugin callbacks / 插件回调 | [Plugin lifecycle](Plugin-Lifecycle-en) | [插件与生命周期](Plugin-Lifecycle) |
+| Recipe display / 配方显示 | [Recipes](Recipes-en) | [配方 API](Recipes) |
+| Ingredient types / 原料类型 | [Ingredients](Ingredients-en) | [原料 API](Ingredients) |
+| Screens / 界面 | [GUI integration](GUI-Integration-en) | [界面集成](GUI-Integration) |
+| Recipe-screen extensions / 配方窗口扩展 | [Screen extensions](Recipe-Screen-Extensions-en) | [配方窗口扩展](Recipe-Screen-Extensions) |
+| Inventory filling / 背包填充 | [Recipe transfer](Recipe-Transfer-en) | [配方转移](Recipe-Transfer) |
+| Runtime operations / 运行时操作 | [Runtime API](Runtime-en) | [运行时 API](Runtime) |
+| Extension hooks / 扩展入口 | [Advanced extensions](Advanced-en) | [高级扩展](Advanced) |
+| Settings / 设置 | [Configuration](Configuration-en) | [配置 API](Configuration) |
+| Troubleshooting / 排错 | [FAQ](FAQ-en) | [常见问题](FAQ) |
+| Complete Java source / 完整源码 | [Complete examples](Examples-en) | [完整示例](Examples) |

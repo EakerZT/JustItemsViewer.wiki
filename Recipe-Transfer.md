@@ -1,4 +1,4 @@
-[English](Recipe-Transfer-en) | [简体中文](Recipe-Transfer.md)
+[English](Recipe-Transfer-en) | [简体中文](Recipe-Transfer)
 
 # 配方转移
 

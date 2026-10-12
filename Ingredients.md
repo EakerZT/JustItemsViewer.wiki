@@ -1,4 +1,4 @@
-[English](Ingredients-en) | [简体中文](Ingredients.md)
+[English](Ingredients-en) | [简体中文](Ingredients)
 
 # 原料 API
 

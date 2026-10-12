@@ -1,4 +1,4 @@
-[English](Home-en) | [简体中文](Home-zh-CN.md)
+[English](Home-en) | [简体中文](Home-zh-CN)
 
 # Just Items Viewer 开发者 Wiki
 
@@ -11,15 +11,15 @@
 | 目标 | 阅读页面 |
 | --- | --- |
 | 添加依赖、创建插件并跑通一个配方显示 | [快速开始](Getting-Started) |
-| 理解插件发现、注册回调与生命周期 | [插件与生命周期](Plugin-Lifecycle.md) |
+| 理解插件发现、注册回调与生命周期 | [插件与生命周期](Plugin-Lifecycle) |
 | 创建配方类型、分类、槽位和工作站入口 | [配方 API](Recipes) |
-| 添加物品变体、子类型、流体、自定义原料和别名 | [原料 API](Ingredients.md) |
+| 添加物品变体、子类型、流体、自定义原料和别名 | [原料 API](Ingredients) |
 | 添加配方点击区、避让侧栏、接受幽灵原料拖拽 | [界面集成](GUI-Integration) |
-| 把背包原料放入机器输入槽，监听转移结果 | [配方转移](Recipe-Transfer.md) |
+| 把背包原料放入机器输入槽，监听转移结果 | [配方转移](Recipe-Transfer) |
 | 打开配方、设置搜索、管理书签和动态内容 | [运行时 API](Runtime) |
-| 替换搜索索引、扩展原版分类和高级行为 | [高级扩展](Advanced.md) |
+| 替换搜索索引、扩展原版分类和高级行为 | [高级扩展](Advanced) |
 | 使用 JIV 内置配置系统 | [配置 API](Configuration) |
-| 排查插件不加载、配方不显示、版本迁移问题 | [常见问题](FAQ.md) |
+| 排查插件不加载、配方不显示、版本迁移问题 | [常见问题](FAQ) |
 
 ## API 的基本模型
 
@@ -33,7 +33,7 @@
 
 JIV **0.0.1-alpha-4** 的 [Maven Central] 坐标如下(https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-4)，完整依赖配置见[快速开始](Getting-Started)。
 
-- [完整入门示例源码](Examples.md)
+- [完整入门示例源码](Examples)
 - [JIV 公共 API 源码](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/api)
 - [内置插件示例](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/library/plugins)
 - [配置 API 源码](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/config/api)

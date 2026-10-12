@@ -1,4 +1,4 @@
-[English](Getting-Started-en) | [简体中文](Getting-Started.md)
+[English](Getting-Started-en) | [简体中文](Getting-Started)
 
 # 快速开始
 
@@ -50,7 +50,7 @@ dependencies {
 
 ## 2. 放入完整示例
 
-将以下三个文件放到自己模组的 `src/main/java/example/jiv/` 中。完整文件位于 [完整示例](Examples.md)：
+将以下三个文件放到自己模组的 `src/main/java/example/jiv/` 中。完整文件位于 [完整示例](Examples)：
 
 | 文件 | 用途 |
 | --- | --- |
