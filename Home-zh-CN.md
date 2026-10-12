@@ -31,7 +31,7 @@
 
 ## 文档与源码
 
-JIV **0.0.1-alpha-5** 的 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5)，完整依赖配置见[快速开始](Getting-Started)。
+JIV **0.0.1-alpha-5** 的发布坐标见 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5)，完整依赖配置见[快速开始](Getting-Started)。
 
 - [完整入门示例源码](Examples)
 - [JIV 公共 API 源码](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/api)

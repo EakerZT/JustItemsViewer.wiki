@@ -8,7 +8,7 @@
 
 ## 1. 添加开发依赖
 
-JIV **0.0.1-alpha-5** 的 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5)。Maven 坐标为：
+JIV **0.0.1-alpha-5** 的发布坐标见 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5)。Maven 坐标为：
 
 ```text
 io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5
