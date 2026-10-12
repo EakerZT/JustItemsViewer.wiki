@@ -1,4 +1,4 @@
-[English](Runtime-en) | [简体中文](Runtime)
+[English](Runtime-en) | [简体中文](Runtime.md)
 
 # 运行时 API
 

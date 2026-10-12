@@ -1,8 +1,8 @@
-[English](Examples-en) | [简体中文](Examples)
+[English](Examples-en) | [简体中文](Examples.md)
 
 # Complete examples
 
-Copy these files into your mod's `src/main/java/example/jiv/` directory. See [Getting started](Getting-Started-en) and [Configuration](Configuration-en). The first three files form the recipe display plugin. Construct `DemoConfig` separately, once during mod initialization. These examples have been compiled against this project's API. For matching translation keys, see Getting started.
+Copy these files into your mod's `src/main/java/example/jiv/` directory. See [Getting started](Getting-Started-en) and [Configuration](Configuration-en.md). The first three files form the recipe display plugin. Construct `DemoConfig` separately, once during mod initialization. These examples have been compiled against this project's API. For matching translation keys, see Getting started.
 
 ## DemoRecipe.java
 

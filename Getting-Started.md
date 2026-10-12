@@ -1,4 +1,4 @@
-[English](Getting-Started-en) | [简体中文](Getting-Started)
+[English](Getting-Started-en) | [简体中文](Getting-Started.md)
 
 # 快速开始
 
@@ -8,10 +8,10 @@
 
 ## 1. 添加开发依赖
 
-JIV **0.0.1-alpha-3** 已发布到 [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-3)。正式 Maven 坐标为：
+JIV **0.0.1-alpha-4** 的 [Maven Central] 坐标如下(https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-4)。Maven 坐标为：
 
 ```text
-io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-3
+io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-4
 ```
 
 在使用 NeoForge ModDevGradle 的模组工程中添加以下依赖，即可从 Maven Central 获取：
@@ -22,8 +22,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-3")
-    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-3")
+    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-4")
+    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-4")
 }
 ```
 
@@ -37,12 +37,12 @@ dependencies {
 .\gradlew.bat build
 ```
 
-将 `build/libs/jiv-26.1.2-neoforge-0.0.1-alpha-3.jar` 复制到自己的模组工程 `libs/` 目录，再使用：
+将 `build/libs/jiv-26.1.2-neoforge-0.0.1-alpha-4.jar` 复制到自己的模组工程 `libs/` 目录，再使用：
 
 ```kotlin
 dependencies {
-    compileOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-3.jar"))
-    runtimeOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-3.jar"))
+    compileOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-4.jar"))
+    runtimeOnly(files("libs/jiv-26.1.2-neoforge-0.0.1-alpha-4.jar"))
 }
 ```
 
@@ -50,7 +50,7 @@ dependencies {
 
 ## 2. 放入完整示例
 
-将以下三个文件放到自己模组的 `src/main/java/example/jiv/` 中。完整文件位于 [完整示例](Examples)：
+将以下三个文件放到自己模组的 `src/main/java/example/jiv/` 中。完整文件位于 [完整示例](Examples.md)：
 
 | 文件 | 用途 |
 | --- | --- |

@@ -1,25 +1,25 @@
-[English](Home-en) | [简体中文](Home-zh-CN)
+[English](Home-en) | [简体中文](Home-zh-CN.md)
 
 # Just Items Viewer Developer Wiki
 
 This Wiki is for mod developers integrating **Just Items Viewer (JIV)**: display custom recipes, extend ingredient search, integrate container screens, and control JIV at runtime.
 
-The documentation targets **JIV 0.0.1-alpha-3 / Minecraft 26.1.2 / NeoForge 26.1.2.99 / Java 25**. The public API package is `eakerzt.jiv.api`; the bundled configuration API is `eakerzt.jiv.config.api`. Some source `@since` tags come from upstream and are not JIV release numbers.
+The documentation targets **JIV 0.0.1-alpha-4 / Minecraft 26.1.2 / NeoForge 26.1.2.99 / Java 25**. The public API package is `eakerzt.jiv.api`; the bundled configuration API is `eakerzt.jiv.config.api`. Some source `@since` tags come from upstream and are not JIV release numbers.
 
 ## Start here
 
 | Goal | Page |
 | --- | --- |
 | Add the Maven Central dependency and display your first recipe | [Getting started](Getting-Started-en) |
-| Understand discovery, registration, and runtime availability | [Plugin lifecycle](Plugin-Lifecycle-en) |
+| Understand discovery, registration, and runtime availability | [Plugin lifecycle](Plugin-Lifecycle-en.md) |
 | Define recipe types, categories, slots, and crafting stations | [Recipes](Recipes-en) |
-| Register variants, fluids, custom ingredients, and aliases | [Ingredients](Ingredients-en) |
+| Register variants, fluids, custom ingredients, and aliases | [Ingredients](Ingredients-en.md) |
 | Add recipe click areas, exclusion areas, and ghost dragging | [GUI integration](GUI-Integration-en) |
-| Fill container input slots and observe transfer results | [Recipe transfer](Recipe-Transfer-en) |
+| Fill container input slots and observe transfer results | [Recipe transfer](Recipe-Transfer-en.md) |
 | Open recipes, set search text, manage bookmarks, and add dynamic content | [Runtime API](Runtime-en) |
-| Extend vanilla categories and replace search storage | [Advanced extensions](Advanced-en) |
+| Extend vanilla categories and replace search storage | [Advanced extensions](Advanced-en.md) |
 | Use the bundled configuration system | [Configuration](Configuration-en) |
-| Troubleshoot integration and migrate older examples | [FAQ](FAQ-en) |
+| Troubleshoot integration and migrate older examples | [FAQ](FAQ-en.md) |
 | Copy the complete Java source files | [Complete examples](Examples-en) |
 
 ## API model
@@ -32,10 +32,10 @@ Use the public API. Implementation classes in `common`, `library`, and `gui`, an
 
 ## Dependency and source
 
-The release is available from [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-3):
+Maven coordinates for this release: [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-4):
 
 ```text
-io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-3
+io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-4
 ```
 
 - [Public API source](https://github.com/EakerZT/JustItemsViewer/tree/main/src/main/java/eakerzt/jiv/api)

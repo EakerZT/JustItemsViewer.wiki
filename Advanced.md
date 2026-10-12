@@ -1,4 +1,4 @@
-[English](Advanced-en) | [简体中文](Advanced)
+[English](Advanced-en) | [简体中文](Advanced.md)
 
 # 高级扩展
 

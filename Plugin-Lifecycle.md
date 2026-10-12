@@ -1,4 +1,4 @@
-[English](Plugin-Lifecycle-en) | [简体中文](Plugin-Lifecycle)
+[English](Plugin-Lifecycle-en) | [简体中文](Plugin-Lifecycle.md)
 
 # 插件与生命周期
 
