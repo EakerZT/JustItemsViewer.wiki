@@ -59,8 +59,4 @@ These are migration hints; the current public interfaces are authoritative.
 
 ## Maven dependencies fail to resolve
 
-The current dependency version is `0.0.1-alpha-5`. Check group `io.github.eakerzt`, artifact `jiv-26.1.2-neoforge`, version, and `mavenCentral()`. If Gradle cached a failed lookup before publication, retry with `--refresh-dependencies`. Disable offline mode and check network access to Maven Central. See [Getting started](Getting-Started-en).
-
-## Does the example implement a complete machine?
-
-It implements JIV display categories, plugin callbacks, and runtime calls. It does not include a mod entry point, machine menu, networking, or server processing logic. `MachineScreen`, `MachineMenu`, and `ModMenus` in other pages are placeholders for your project types.
+Version `0.0.1-alpha-7` is published to Eaker Maven. Check group `io.github.eakerzt`, artifact `jiv-26.1.2-neoforge`, version, and `maven { url = uri("https://maven.eaker.xyz/releases") }`. If Gradle cached a failed lookup before publication, retry with `--refresh-dependencies`. Disable offline mode and check network access to Eaker Maven. See [Getting started](Getting-Started-en).

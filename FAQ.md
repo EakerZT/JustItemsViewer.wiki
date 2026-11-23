@@ -59,8 +59,4 @@
 
 ## Maven 依赖无法解析
 
-当前依赖版本为 `0.0.1-alpha-5`。核对 group ID `io.github.eakerzt`、完整 artifact ID `jiv-26.1.2-neoforge` 和版本号，并确认声明了 `mavenCentral()`。若 Gradle 曾缓存发布前的解析失败，可使用 `--refresh-dependencies` 重新解析；还需确认未启用离线模式且网络能够访问 Maven Central。完整配置见[快速开始](Getting-Started)。
-
-## 示例是否包含完整机器实现？
-
-入门示例包含可以接入模组的 JIV 分类、插件和运行时调用，不包含 Minecraft 模组入口、机器菜单、网络同步或服务端加工逻辑。GUI 和转移章节中的 `MachineScreen`、`MachineMenu`、`ModMenus` 等是需要替换的工程类型。
+当前版本 `0.0.1-alpha-7` 已发布到 Eaker Maven。核对 group ID `io.github.eakerzt`、完整 artifact ID `jiv-26.1.2-neoforge` 和版本号，并确认声明了 `maven { url = uri("https://maven.eaker.xyz/releases") }`。若 Gradle 曾缓存发布前的解析失败，可使用 `--refresh-dependencies` 重新解析；还需确认未启用离线模式且网络能够访问 Eaker Maven。完整配置见[快速开始](Getting-Started)。

@@ -6,43 +6,4 @@ Integrate JIV with your NeoForge mod: recipes, ingredients, GUIs, transfer, sear
 
 为 NeoForge 模组接入 JIV：配方、原料、界面、配方转移、搜索、运行时操作与配置。
 
-**JIV 0.0.1-alpha-5 · Minecraft 26.1.2 · NeoForge 26.1.2.99 · Java 25**
-
-## Maven Central / 获取依赖
-
-JIV Maven coordinates: [Maven Central](https://central.sonatype.com/artifact/io.github.eakerzt/jiv-26.1.2-neoforge/0.0.1-alpha-5). Add the following dependencies to your NeoForge ModDevGradle project.
-
-在 NeoForge ModDevGradle 工程中添加以下 Maven Central 依赖即可获取：
-
-```kotlin
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    compileOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5")
-    runtimeOnly("io.github.eakerzt:jiv-26.1.2-neoforge:0.0.1-alpha-5")
-}
-```
-
-The mod JAR contains the API and implementation. `compileOnly` supports compilation; `runtimeOnly` loads JIV for development. Do not embed JIV in your mod JAR.
-
-模组 JAR 包含 API 和实现。`compileOnly` 提供编译依赖，`runtimeOnly` 在开发环境加载 JIV；不要将 JIV 打包进自己的模组 JAR。
-
-## Documentation / 文档导航
-
-| Topic / 主题 | English | 简体中文 |
-| --- | --- | --- |
-| Overview / 总览 | [Overview](Home-en) | [总览](Home-zh-CN) |
-| Setup / 接入 | [Getting started](Getting-Started-en) | [快速开始](Getting-Started) |
-| Plugin callbacks / 插件回调 | [Plugin lifecycle](Plugin-Lifecycle-en) | [插件与生命周期](Plugin-Lifecycle) |
-| Recipe display / 配方显示 | [Recipes](Recipes-en) | [配方 API](Recipes) |
-| Ingredient types / 原料类型 | [Ingredients](Ingredients-en) | [原料 API](Ingredients) |
-| Screens / 界面 | [GUI integration](GUI-Integration-en) | [界面集成](GUI-Integration) |
-| Recipe-screen extensions / 配方窗口扩展 | [Screen extensions](Recipe-Screen-Extensions-en) | [配方窗口扩展](Recipe-Screen-Extensions) |
-| Inventory filling / 背包填充 | [Recipe transfer](Recipe-Transfer-en) | [配方转移](Recipe-Transfer) |
-| Runtime operations / 运行时操作 | [Runtime API](Runtime-en) | [运行时 API](Runtime) |
-| Extension hooks / 扩展入口 | [Advanced extensions](Advanced-en) | [高级扩展](Advanced) |
-| Settings / 设置 | [Configuration](Configuration-en) | [配置 API](Configuration) |
-| Troubleshooting / 排错 | [FAQ](FAQ-en) | [常见问题](FAQ) |
-| Complete Java source / 完整源码 | [Complete examples](Examples-en) | [完整示例](Examples) |
+**JIV 0.0.1-alpha-7 · Minecraft 26.1.2 · NeoForge 26.1.2.99 · Java 25**
