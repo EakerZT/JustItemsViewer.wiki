@@ -1,4 +1,4 @@
-[English](Advanced-en) | [简体中文](Advanced)
+[English](Advanced-en.md) | [简体中文](Advanced.md)
 
 # Advanced extensions
 

@@ -1,4 +1,4 @@
-[English](Plugin-Lifecycle-en) | [简体中文](Plugin-Lifecycle)
+[English](Plugin-Lifecycle-en.md) | [简体中文](Plugin-Lifecycle.md)
 
 # Plugin lifecycle
 
@@ -53,7 +53,7 @@ Subtypes and ingredients are registered before the ingredient manager is used. C
 
 Save the instance passed to `onRuntimeAvailable(IJivRuntime runtime)` and clear it in `onRuntimeUnavailable()`. A runtime belongs to its current world or connection; use the newly supplied instance after a context change.
 
-Buttons and key bindings must check runtime availability before calling it. Perform GUI operations on the Minecraft client thread. Dispatch network or background callbacks to that thread before interacting with the GUI. See the [complete plugin](Examples-en#demojivpluginjava).
+Buttons and key bindings must check runtime availability before calling it. Perform GUI operations on the Minecraft client thread. Dispatch network or background callbacks to that thread before interacting with the GUI. See the [complete plugin](Examples-en.md#demojivpluginjava).
 
 ## Optional dependencies and dedicated servers
 

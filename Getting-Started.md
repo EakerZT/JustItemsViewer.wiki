@@ -1,4 +1,4 @@
-[English](Getting-Started-en) | [简体中文](Getting-Started)
+[English](Getting-Started-en.md) | [简体中文](Getting-Started.md)
 
 # 快速开始
 
@@ -47,11 +47,11 @@ dependencies {
 }
 ```
 
-本地构建和模组开发工程均应使用 Java 25、Minecraft 26.1.2 与匹配的 NeoForge。依赖声明不会替代最终玩家环境中的模组安装；根据自己的功能是否依赖 JIV，在模组元数据中声明对应依赖关系。可选集成的客户端隔离见[插件与生命周期](Plugin-Lifecycle)。
+本地构建和模组开发工程均应使用 Java 25、Minecraft 26.1.2 与匹配的 NeoForge。依赖声明不会替代最终玩家环境中的模组安装；根据自己的功能是否依赖 JIV，在模组元数据中声明对应依赖关系。可选集成的客户端隔离见[插件与生命周期](Plugin-Lifecycle.md)。
 
 ## 2. 放入完整示例
 
-将以下三个文件放到自己模组的 `src/main/java/example/jiv/` 中。完整文件位于 [完整示例](Examples)：
+将以下三个文件放到自己模组的 `src/main/java/example/jiv/` 中。完整文件位于 [完整示例](Examples.md)：
 
 | 文件 | 用途 |
 | --- | --- |
@@ -118,4 +118,4 @@ public final class DemoJivPlugin implements IModPlugin {
 
 完整示例还提供 `showRecipes`、`showUses`、`setSearch` 和 `bookmark` 方法，供自己的客户端按钮或快捷键调用；它们不会在加载世界时自动弹出界面。
 
-下一步：[配方 API](Recipes)介绍如何把这个演示替换为真实机器配方。
+下一步：[配方 API](Recipes.md)介绍如何把这个演示替换为真实机器配方。

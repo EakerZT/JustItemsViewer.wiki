@@ -1,4 +1,4 @@
-[English](Getting-Started-en) | [简体中文](Getting-Started)
+[English](Getting-Started-en.md) | [简体中文](Getting-Started.md)
 
 # Getting started
 
@@ -24,7 +24,7 @@ dependencies {
 
 The published mod JAR contains both the API and implementation; there is no separate `api` classifier. `compileOnly` makes the API available when compiling your integration. `runtimeOnly` loads JIV in the development runtime. Do not embed or relocate JIV classes into your mod JAR.
 
-Use Java 25, Minecraft 26.1.2, and a matching NeoForge version. Development dependencies do not install JIV for players: declare the appropriate required or optional relationship in your mod metadata. See [Plugin lifecycle](Plugin-Lifecycle-en) for optional integration and client isolation.
+Use Java 25, Minecraft 26.1.2, and a matching NeoForge version. Development dependencies do not install JIV for players: declare the appropriate required or optional relationship in your mod metadata. See [Plugin lifecycle](Plugin-Lifecycle-en.md) for optional integration and client isolation.
 
 ### Optional: build from local source
 
@@ -47,7 +47,7 @@ Use either the published dependency or the local JAR for a development setup.
 
 ## 2. Copy the complete example
 
-Copy these files from [Complete examples](Examples-en) into `src/main/java/example/jiv/` in your mod:
+Copy these files from [Complete examples](Examples-en.md) into `src/main/java/example/jiv/` in your mod:
 
 | File | Purpose |
 | --- | --- |
@@ -118,4 +118,4 @@ For Chinese support, add corresponding translations to `zh_cn.json`:
 
 The complete plugin includes `showRecipes`, `showUses`, `setSearch`, and `bookmark` methods for your client buttons or key bindings. They do not automatically open a GUI when a world loads.
 
-Continue with [Recipes](Recipes-en) to replace the demonstration with real machine recipes.
+Continue with [Recipes](Recipes-en.md) to replace the demonstration with real machine recipes.

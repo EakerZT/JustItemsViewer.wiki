@@ -1,4 +1,4 @@
-[English](Configuration-en) | [简体中文](Configuration)
+[English](Configuration-en.md) | [简体中文](Configuration.md)
 
 # 配置 API
 
@@ -8,7 +8,7 @@ JIV 内置配置系统提供 `eakerzt.jiv.config.api.Configs` 入口。使用本
 
 ## 创建配置
 
-完整示例见[DemoConfig.java](Examples#democonfigjava)。在模组初始化时调用一次 `new DemoConfig()` 并保存该对象：
+完整示例见[DemoConfig.java](Examples.md#democonfigjava)。在模组初始化时调用一次 `new DemoConfig()` 并保存该对象：
 
 ```java
 var builder = Configs.forMod("examplemod")

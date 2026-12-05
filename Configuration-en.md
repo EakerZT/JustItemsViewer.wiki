@@ -1,4 +1,4 @@
-[English](Configuration-en) | [简体中文](Configuration)
+[English](Configuration-en.md) | [简体中文](Configuration.md)
 
 # Configuration API
 
@@ -8,7 +8,7 @@ Configuration registration is independent of `IModPlugin`: create the schema dur
 
 ## Create a configuration
 
-See [DemoConfig.java](Examples-en#democonfigjava). Construct `new DemoConfig()` once during mod initialization and retain it:
+See [DemoConfig.java](Examples-en.md#democonfigjava). Construct `new DemoConfig()` once during mod initialization and retain it:
 
 ```java
 var builder = Configs.forMod("examplemod")

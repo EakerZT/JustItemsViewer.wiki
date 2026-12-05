@@ -1,4 +1,4 @@
-[English](Plugin-Lifecycle-en) | [简体中文](Plugin-Lifecycle)
+[English](Plugin-Lifecycle-en.md) | [简体中文](Plugin-Lifecycle.md)
 
 # 插件与生命周期
 
@@ -53,7 +53,7 @@ NeoForge 实现扫描模组文件中的 `@JivPlugin` 注解，随后通过反射
 
 在 `onRuntimeAvailable(IJivRuntime runtime)` 中保存当前实例，在 `onRuntimeUnavailable()` 中清空。世界或连接改变后，需要使用新交付的实例；不要把第一次获得的运行时当作游戏全程有效的单例。
 
-自己的按钮或快捷键应先检查运行时是否可用，再调用 API。界面操作放在 Minecraft 客户端线程上；从网络回调或后台任务发起操作时，应先调度到客户端线程。完整写法见[示例插件](Examples#demojivpluginjava)。
+自己的按钮或快捷键应先检查运行时是否可用，再调用 API。界面操作放在 Minecraft 客户端线程上；从网络回调或后台任务发起操作时，应先调度到客户端线程。完整写法见[示例插件](Examples.md#demojivpluginjava)。
 
 ## 可选依赖与专用服务器
 

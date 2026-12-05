@@ -1,4 +1,4 @@
-[English](Ingredients-en) | [简体中文](Ingredients)
+[English](Ingredients-en.md) | [简体中文](Ingredients.md)
 
 # 原料 API
 
@@ -79,7 +79,7 @@ registration.register(MY_TYPE, allIngredients, myHelper, myRenderer, myCodec);
 
 helper 的必要入口包括 `getIngredientType`、`getDisplayName`、`getUid`、`getIdentifier`、`copyIngredient` 和 `getErrorInfo`。`getUid` 的结果用于比较和索引，`getIdentifier` 表达资源身份，两者用途不同。renderer 当前的绘制入口使用 `GuiGraphicsExtractor`。codec 应能处理 normalized 原料。
 
-先注册自己的类型，再把它用于配方槽位。对于自己的新类型，初始原料直接传给 `register`；对于已有类型，使用 `registerExtraIngredients`；世界运行中才出现的对象使用[运行时添加](Runtime)。
+先注册自己的类型，再把它用于配方槽位。对于自己的新类型，初始原料直接传给 `register`；对于已有类型，使用 `registerExtraIngredients`；世界运行中才出现的对象使用[运行时添加](Runtime.md)。
 
 ## SlotDisplay 解释器
 

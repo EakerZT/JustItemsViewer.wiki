@@ -1,8 +1,8 @@
-[English](Runtime-en) | [简体中文](Runtime)
+[English](Runtime-en.md) | [简体中文](Runtime.md)
 
 # Runtime API
 
-The plugin receives `IJivRuntime` through `onRuntimeAvailable`. Here, `runtime` means the current available instance: check for `null` before calling it and clear it in `onRuntimeUnavailable`. See the [complete plugin](Examples-en#demojivpluginjava).
+The plugin receives `IJivRuntime` through `onRuntimeAvailable`. Here, `runtime` means the current available instance: check for `null` before calling it and clear it in `onRuntimeUnavailable`. See the [complete plugin](Examples-en.md#demojivpluginjava).
 
 ## Open recipes and uses
 

@@ -1,4 +1,4 @@
-[English](Recipes-en) | [简体中文](Recipes)
+[English](Recipes-en.md) | [简体中文](Recipes.md)
 
 # Recipes
 
@@ -6,7 +6,7 @@
 
 Use Minecraft's recipe system and client display data for standard crafting, smelting, smoking, stonecutting, and similar recipes. JIV already provides those categories; do not duplicate their registration.
 
-For custom machines or independent display data, define an `IRecipeType<T>` and `IRecipeCategory<T>`. For unusual recipes that still belong to crafting, smithing, or brewing, consider a [vanilla category extension](Advanced-en).
+For custom machines or independent display data, define an `IRecipeType<T>` and `IRecipeCategory<T>`. For unusual recipes that still belong to crafting, smithing, or brewing, consider a [vanilla category extension](Advanced-en.md).
 
 ## Recipe type and data
 
@@ -48,6 +48,79 @@ Coordinates are relative to the recipe layout. Include ingredient backgrounds an
 Slots accept `ItemStack`, `ItemLike`, `Ingredient`, `SlotDisplay`, or a custom `(ingredientType, ingredient)` through `.add(...)`. `.addItemStacks(list)` provides rotating alternatives. Two simultaneously consumed items require two input slots, rather than two alternatives in one slot.
 
 Prefer `.add(display)` for a `SlotDisplay`: JIV resolves it with the slot context and preserves interpreter semantics. For manual resolution, use `builder.getContextMap()`.
+
+## Declarative recipe API (recommended: `buildRecipe` + `buildRecipeUI`)
+
+For new custom categories, separate **pure recipe data declaration** from **declarative `et-uilib` rendering**:
+
+- **`buildRecipe(IRecipeDataBuilder builder, T recipe, IFocusGroup focuses)`**: Declares named slots, ingredients, and slot metadata without pixel coordinates, backgrounds, or fluid sizing. Invoked both during indexing and when building a recipe layout.
+- **`buildRecipeUI(IRecipeUIContext ctx, T recipe, IFocusGroup focuses)`**: Lazily invoked only when a recipe is actually displayed on screen. Obtains public slot and decoration widgets directly from `ctx` and composes them with `et-uilib` layouts (`UI.row`, `UI.column`, `UI.grid`, `UI.stack`).
+
+> The legacy `setRecipe(IRecipeLayoutBuilder, T, IFocusGroup)` remains a `default` no-op method and is still invoked during indexing and layout creation for full backward compatibility. New categories only need to override `buildRecipe` and `buildRecipeUI`.
+
+### 1. Declaring recipe data (`IRecipeDataBuilder`)
+
+| Method | Role | R/U lookup index | `+` recipe transfer |
+| --- | --- | --- | --- |
+| `addInput(name, ...)` | `INPUT` | Uses (`U`) | Transferred |
+| `addOutput(name, ...)` | `OUTPUT` | Recipes (`R`) | Not transferred |
+| `addCatalyst(name, ...)` | `CRAFTING_STATION` | Uses (`U`, station/catalyst) | Not transferred |
+| `addDecoration(name, ...)` | `RENDER_ONLY` | Not indexed | Not transferred |
+
+Each method accepts `ItemStack`, `ItemLike`, `Ingredient`, `List<ItemStack>`, or `(Fluid, amount)` directly, as well as a `Consumer<IRecipeDataSlotBuilder>` for multiple candidates, custom `IIngredientType`, `.chance(double)`, `.nonConsumed()`, and `.tooltip(...)`.
+
+When a category (such as a 3D multiblock structure preview) needs ingredients indexed for global R/U lookups **without creating a `RecipeSlot` or hover hitbox** in the main recipe area, use:
+- `indexInput(...)` / `indexOutput(...)` / `indexCatalyst(...)` (no slot name required; supports direct overloads and `Consumer<IIngredientAcceptor<?>>`).
+
+### 2. Building the declarative UI (`IRecipeUIContext`)
+
+`IRecipeUIContext` exposes all public recipe widgets so plugins never depend on internal JIV packages:
+
+- **General & item slots**: `ctx.slot(name)` / `ctx.itemSlot(name)` (returns `RecipeSlotWidget`, extending `AbstractSlotWidget`), `ctx.outputSlot(name)` (26×26 output frame, returns `UIElement`).
+- **Custom subclassing**: `RecipeSlotWidget`, `RecipeFluidSlotWidget`, and `RecipeFluidTankWidget` all live in `eakerzt.jiv.api.gui.widgets` and are open for subclassing; custom `RecipeSlotWidget` subclasses placed inside `buildRecipeUI` automatically receive card-relative coordinate sync, hover highlights, R/U lookups, and interactive tooltips.
+- **Fluid slots vs. fluid tanks** (both extend `AbstractSlotWidget` and keep renderer/hitbox bounds synchronized when resized via `.size(w, h)`):
+
+| Widget | Rendering behavior | Tooltip | Default amount badge (`showFluidAmount`) |
+| --- | --- | --- | --- |
+| `ctx.fluidSlot(name)` | **Capacity-free, always fills the entire inner area** so small fluid amounts stay clearly visible | Amount only (no capacity denominator) | `true` (disable with `.showFluidAmount(false)`) |
+| `ctx.fluidTank(name)` / `ctx.fluidTank(name, capacity)` | **Capacity-aware, scales fluid height by `amount / capacity`** from the bottom up | `amount / capacity` by default (toggle via `.showCapacity(boolean)`) | `false` (enable with `.showFluidAmount(true)`) |
+
+- **Optional & drawable overloads**: Every slot factory has an optional `findSlot` / `findItemSlot` / `findOutputSlot` / `findFluidSlot` / `findFluidTank` variant returning `Optional`, plus overloads accepting `IRecipeSlotDrawable`. Lookup by an unknown name throws `IllegalArgumentException`.
+- **Common decorations**: `ctx.arrow()`, `ctx.animatedArrow(ticksPerCycle)`, `ctx.animatedFlame(ticksPerCycle)`, `ctx.shapelessIcon()`, `ctx.plusIcon()`, `ctx.drawable(IDrawable)`, `ctx.scrollableText(lines, w, h)`, and `ctx.scrollableSlotGrid(slots/role, cols, visibleRows)`.
+- **Side button layout (transfer / bookmark / plugin buttons)**: `ctx.moveRecipeButtons(x, y)`, `ctx.recipeButtonDirection(RecipeButtonDirection)`, or `ctx.recipeButtons(x, y, direction)` to customize the side button anchor and growth direction directly from `buildRecipeUI` without keeping `setRecipe`.
+- **Recipe-screen extensions**: `ctx.addScreenExtension(IRecipeScreenExtension)` registers custom titles, left/right side panels, exclusion areas, and pointer capture directly inside `buildRecipeUI` without needing `createRecipeExtras`.
+
+### Complete example
+
+```java
+@Override
+public void buildRecipe(IRecipeDataBuilder builder, DemoMachineRecipe recipe, IFocusGroup focuses) {
+    builder
+        .addInput("item_in", recipe.input())
+        .addInput("fluid_in", recipe.fluid(), recipe.fluidAmount())
+        .addCatalyst("mold", recipe.mold())
+        .addOutput("out", recipe.output())
+        .addOutput("bonus", s -> s.add(recipe.bonus()).chance(0.25));
+}
+
+@Override
+public UIElement buildRecipeUI(IRecipeUIContext ctx, DemoMachineRecipe recipe, IFocusGroup focuses) {
+    return UI.row(r -> r.gap(6).alignCross(Align.CENTER),
+        // Capacity-free full-fill fluid slot; for a fill-level tank use:
+        // ctx.fluidTank("fluid_in", 4000).showFluidAmount(true).size(18, 54)
+        ctx.fluidSlot("fluid_in"),
+        ctx.itemSlot("item_in"),
+        ctx.itemSlot("mold"),
+        ctx.animatedArrow(200),
+        UI.column(c -> c.gap(2),
+            ctx.outputSlot("out"),
+            ctx.itemSlot("bonus")
+        )
+    );
+}
+```
+
+Source: [IRecipeDataBuilder](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeDataBuilder.java), [IRecipeUIContext](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/builder/IRecipeUIContext.java), [RecipeSlotWidget](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/widgets/RecipeSlotWidget.java), [RecipeFluidSlotWidget](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/widgets/RecipeFluidSlotWidget.java), [RecipeFluidTankWidget](https://github.com/EakerZT/JustItemsViewer/blob/main/src/main/java/eakerzt/jiv/api/gui/widgets/RecipeFluidTankWidget.java).
 
 ## Register categories, recipes, and stations
 
@@ -105,7 +178,7 @@ Source: [IRecipeCategory](https://github.com/EakerZT/JustItemsViewer/blob/main/s
 
 ## Per-page limits and screen extensions
 
-Override `getMaxRecipesPerPage()` to cap visible recipes, for example `return 1` for a 3D preview. Values below one become one; the default is unlimited. Register `IRecipeScreenExtension` with `IRecipeExtrasBuilder.addScreenExtension()` inside `createRecipeExtras`. See [Recipe-screen extensions](Recipe-Screen-Extensions-en) for title, coordinate, input capture and native panel contracts. Changing category dimensions invalidates cached layouts at the next layout update.
+Override `getMaxRecipesPerPage()` to cap visible recipes, for example `return 1` for a 3D preview. Values below one become one; the default is unlimited. Register `IRecipeScreenExtension` with `IRecipeExtrasBuilder.addScreenExtension()` inside `createRecipeExtras`. See [Recipe-screen extensions](Recipe-Screen-Extensions-en.md) for title, coordinate, input capture and native panel contracts. Changing category dimensions invalidates cached layouts at the next layout update.
 
 ## In-slot fluid amount labels
 

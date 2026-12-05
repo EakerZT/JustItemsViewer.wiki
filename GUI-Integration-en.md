@@ -1,4 +1,4 @@
-[English](GUI-Integration-en) | [简体中文](GUI-Integration)
+[English](GUI-Integration-en.md) | [简体中文](GUI-Integration.md)
 
 # GUI integration
 
@@ -70,4 +70,4 @@ Source: [IGuiHandlerRegistration](https://github.com/EakerZT/JustItemsViewer/blo
 
 ## Recipe-screen extensions
 
-Recipe-specific titles, native side panels, ingredient queries, pagination limits and direct mouse capture are documented in [Recipe-screen extension API](Recipe-Screen-Extensions-en), with a complete Java example.
+Recipe-specific titles, native side panels, ingredient queries, pagination limits and direct mouse capture are documented in [Recipe-screen extension API](Recipe-Screen-Extensions-en.md), with a complete Java example.

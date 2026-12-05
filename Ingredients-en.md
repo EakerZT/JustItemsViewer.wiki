@@ -1,4 +1,4 @@
-[English](Ingredients-en) | [简体中文](Ingredients)
+[English](Ingredients-en.md) | [简体中文](Ingredients.md)
 
 # Ingredients
 
@@ -77,7 +77,7 @@ A simple `IIngredientType<T>` can return `MyIngredient.class`. Its default UID i
 
 Required helper methods include `getIngredientType`, `getDisplayName`, `getUid`, `getIdentifier`, `copyIngredient`, and `getErrorInfo`. The UID is a comparison/index key; the identifier is the resource identity. The renderer uses `GuiGraphicsExtractor`. The codec must support normalized ingredients.
 
-Register a custom type before using it in slots. Provide its initial values to `register`; use `registerExtraIngredients` for an existing type and [runtime addition](Runtime-en) for values created after startup.
+Register a custom type before using it in slots. Provide its initial values to `register`; use `registerExtraIngredients` for an existing type and [runtime addition](Runtime-en.md) for values created after startup.
 
 ## SlotDisplay interpreters
 

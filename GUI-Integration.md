@@ -1,4 +1,4 @@
-[English](GUI-Integration-en) | [简体中文](GUI-Integration)
+[English](GUI-Integration-en.md) | [简体中文](GUI-Integration.md)
 
 # 界面集成
 
@@ -72,4 +72,4 @@ registration.addGuiContainerHandler(MachineScreen.class,
 
 ## 配方窗口扩展
 
-配方专属标题、原生左右面板、原料查询、每页数量限制及直接鼠标捕获见 [配方窗口扩展 API](Recipe-Screen-Extensions)，包含完整 Java 示例。
+配方专属标题、原生左右面板、原料查询、每页数量限制及直接鼠标捕获见 [配方窗口扩展 API](Recipe-Screen-Extensions.md)，包含完整 Java 示例。
